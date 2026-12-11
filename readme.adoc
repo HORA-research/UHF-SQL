@@ -24,6 +24,7 @@ The software supports the following temporal dimensions:
 UHF-SQL is developed in Java (compatible with Java 17) using the following external libraries:
 
 * https://www.postgresql.org[PostgreSQL Driver]
+* https://www.ibm.com/products/db2[IBM DB2 Driver]
 * https://www.schemacrawler.com[SchemaCrawler]
 * https://jgrapht.org[JGraphT]
 * https://www.antlr.org[ANTLR]
@@ -45,6 +46,7 @@ database connection settings and modelling parameters:
 * Whether to execute the scripts directly in the database or not.
 * The implementation mode of the historicized schema ((virtual | physical | both; for creating tables or views)
 * If `virtual`, define the temporal functional dependencies
+* The type of temporal columns (`temporalType`, Db2 only): `date` or `timestamp`
 * Output directory for the generated scripts.
 
 === Outputs
@@ -65,23 +67,22 @@ The software generates a set of scripts for the historicized schema:
 
 Prerequisites:
 
-* Serveur PostgreSQL
+* A PostgreSQL or IBM DB2 LUW server
 * Java 14+
 
 Steps :
 
 . Download the executable file (or the whole repository)
 . In a terminal run: +
-   `java -jar uhf-sql-0.2.0-SNAPSHOT.jar <configuration-file>`
+   `java -jar uhf-sql-1.0.0.jar <configuration-file>`
 
-For demonstration examples, refer to the link:demo/readme.adoc[demo README].
+For demonstration examples, refer to the link:tutorial/readme.adoc[tutorial README].
 
-=== TODO 
+=== Work in progress 
+
 Features under development:
 
-* Creation of functions for checking temporal foreign keys for the transaction-time (T) and bitemporal (VT) schema temporal categories.
-* Creation of functions for checking temporal foreign keys for the valid-time (V) category for BCDM and DDLM models.
-* Creation of views associated with temporal anomalies and constraints related to temporal anomalies for the bitemporal (VT) schema temporal category.
+* Support for BCDM and DDLM by DB2.
 * Support for the Vxx temporal partition when `includeVxx` is set to `true`.
 * Generation of the complete schema when `useMode` is set to `virtual`.
 

@@ -13,9 +13,9 @@ srcServer:
 
 # === Historicization parameters
 temporalModel: UHF # (BCDM, DDLM, UHF)
-schemaTemporalCategory: VT # (V, T, VT)
+schemaTemporalCategory: V # (V, T, VT)
 author: uhf
-outDirPath: demo/mimiciv_hosp/PostgreSQL/res
+outDirPath: tutorial/mimiciv_hosp/PostgreSQL/res
 version: 1.0
 includeVxx: false
 executeScript: true

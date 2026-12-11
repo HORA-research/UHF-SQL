@@ -12,10 +12,10 @@ srcServer:
 
 # === Historicization parameters :
 temporalModel: UHF # (BCDM, DDLM, UHF)
-schemaTemporalCategory: T # (V, T, VT)
-temporalType :  timestamp(12) # (int, timestamp, date, ...)
+schemaTemporalCategory: V # (V, T, VT)
+temporalType :  timestamp(12) # (timestamp, date)
 author: uhf
-outDirPath: demo/mimiciv_hosp/DB2/res
+outDirPath: tutorial/mimiciv_hosp/DB2/res
 version: 1.0
 includeVxx: false
 executeScript: true
