@@ -48,7 +48,7 @@ The configuration module manages the connection parameters to the database to be
     - port: 5432
     - rdbmsPath: /Applications/Postgres.app/Contents/Versions/17/bin/psql
     - databaseId: uhf
-    - schemaId: supply
+    - schemaId: mimiciv_hosp
     - user: uhf
     - pass: uhf
 ----
@@ -67,7 +67,7 @@ The configuration module manages the connection parameters to the database to be
 temporalModel: UHF # (BCDM, DDLM, UHF)
 schemaTemporalCategory: V # (V, T, VT)
 author: Zeineb Zaiet
-outDirPath: demo/Supplier-Part/res
+outDirPath: tutorial/mimiciv_hosp/PostgreSQL/res
 version: 1.0
 includeVxx: false
 executeScript: true
@@ -167,6 +167,8 @@ image::_fig/Class_Diag/generator_statements.png[]
 The `SSQL.stg` file groups the templates common to multiple DBMS. The `SqlTemplate` class implements the `SSQL.stg` file.
 
 The `PostgreSQL.stg` file groups the templates compatible with PostgreSQL. The `PostgreSqlTemplate` class implements the `PostgreSQL.stg` file.
+
+The `Db2.stg` file groups the templates compatible with Db2. The `Db2SqlTemplate` class implements the `Db2.stg` file.
 
 === SQL Generators
 The `SqlGenerator` class is responsible for generating SQL files common to multiple DBMS. It contains the methods that call the templates from `SqlTemplate`.

@@ -27,11 +27,10 @@ The algorithm generates a historicized schema in 6NF, where the key induces the 
 | Vxe      | until:Vxe_POINT      | <id_relvar>_until
 |===
 
-*General formula:* stem:[R] is partitioned into stem:[3 + 3 × n] relparts
+*General formula:* stem:[R] is partitioned into stem:[1 + 3 × n] relparts
 (where stem:[n] represents the number of non-key attributes):
 
-* *3 partitions:* stem:[R@Vbx], stem:[R@Vbe] and stem:[R@Vxe],
-each containing a corresponding valid-time attribute.
+* *1 partition:* stem:[R_history], containing the key attributes of stem:[R] and a valid-time attribute.
 * stem:[n] partitions R_a~i~\_@Vbx, stem:[n] partitions R_a~i~_@Vbe and stem:[n] partitions R_a~i~_@Vxe. Each partition contains the key attributes
 of stem:[R], the attribute a~i~, and a valid-time attribute
 corresponding to a~i~.
@@ -70,11 +69,10 @@ image::_fig/relparts/uhf_T.png[]
 
 
 === Bitemporal schema
-*General formula:* stem:[R] is partitioned into stem:[6 + 6 × n] relparts
+*General formula:* stem:[R] is partitioned into stem:[2 + 6 × n] relparts
 (where stem:[n] represents the number of non-key attributes):
 
-* *6 partitions:* stem:[R@VbxTbx], stem:[R@VbxTbe], stem:[R@VbeTbx], stem:[R@VbeTbe],
-stem:[R@VxeTbx] and stem:[R@VxeTbe], each
+* *2 partitions:* stem:[R@VbeTbx] and stem:[R@VbeTbe], each
 containing the key attributes of stem:[R], a valid-time temporal attribute,
 and a transaction-time temporal attribute.
 
