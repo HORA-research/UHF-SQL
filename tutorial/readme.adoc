@@ -113,8 +113,14 @@ In a DB IDE execute both scripts **OR** in a terminal: +
 
 === Db2 
 
-. Build the initial schema, in this order: the tables script, then the constraints script. 
-. Modify the configuration if needed.
+. Build the initial schema, in this order: the tables script, then the constraints script:
+* `tutorial/Joconde/DB2/src/table_cre.sql`
+* `tutorial/Joconde/DB2/src/constraint.sql`
++
+In a DB IDE execute both scripts.
+
+. Modify the configuration if needed: +
+`tutorial/Joconde/DB2/configuration/config.yaml`
 
 === Run
 
@@ -127,6 +133,15 @@ Examples:
 
 * DB2: `java -jar uhf-sql-1.0.0.jar tutorial/Joconde/DB2/configuration/config.yaml`
 
+=== Insert the example data
 
+Once the historicized schemas for joconde have been generated, insert the data:
+
+* PostgreSQL: 
+** `tutorial/Joconde/PostgreSQL/src/table_ins_UHF_V.sql`
+** `tutorial/Joconde/PostgreSQL/src/table_ins_BCDM_V.sql`
+** `tutorial/Joconde/PostgreSQL/src/table_ins_DDLM_V.sql`
+* Db2: 
+** `tutorial/Joconde/DB2/src/table_ins_UHF_V.sql`
 
 
